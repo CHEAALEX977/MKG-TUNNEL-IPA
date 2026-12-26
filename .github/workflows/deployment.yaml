@@ -29,6 +29,16 @@ on:
           - development
           - app-store
           - enterprise
+      runner:
+        description: "GitHub macOS runner (use macos-15-intel if arm64 queue is full)"
+        required: false
+        type: choice
+        default: macos-15-intel
+        options:
+          - macos-15-intel
+          - macos-14
+          - macos-15
+          - macos-latest
 
 permissions:
   contents: write
@@ -43,7 +53,7 @@ env:
 jobs:
   build-ipa:
     name: Build iOS IPA
-    runs-on: macos-latest
+    runs-on: ${{ github.event.inputs.runner || 'macos-15-intel' }}
 
     steps:
       - name: Checkout repository
